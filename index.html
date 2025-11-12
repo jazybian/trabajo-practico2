@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+  <title>Galería</title>
+</head>
+<body>
+  <header>
+    <h1>Competencias Deportivas</h1>
+    <nav>
+      <ul class="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#beneficios">Beneficios</a></li>
+        <li><a href="#galeria">Galería</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio">
+      <h2>La importancia del deporte</h2>
+      <p>
+        Las competencias deportivas son eventos donde las personas demuestran su esfuerzo,
+        disciplina y trabajo en equipo. Además de fomentar la salud física, también ayudan
+        a fortalecer valores como el respeto, la solidaridad y la amistad.
+      </p>
+    </section>
+
+    <section id="beneficios">
+      <h3>Beneficios de participar en competencias</h3>
+      <ul>
+        <li>Mejora la salud física y mental.</li>
+        <li>Promueve el compañerismo y el trabajo en grupo.</li>
+        <li>Desarrolla la autoestima y la confianza.</li>
+        <li>Fomenta la superación personal.</li>
+      </ul>
+    </section>
+
+    <section id="galeria">
+      <h2>Galería de Competencias</h2>
+      <div class="galeria1">
+        {% for deporte in deportes %}
+        <div class="imagen">
+          <img src="{{ url_for('static', filename=deporte['imagen_url']) }}" alt="{{ deporte['nombre'] }}">
+          <p>{{ deporte['descripcion'] }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <h2>Ubicación de un centro deportivo</h2>
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13132.176429664023!2d-58.3816!3d-34.6037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccac7b62f6cbd%3A0x4a3a06dc77f5f0e2!2sEstadio%20Luna%20Park!5e0!3m2!1ses-419!2sar!4v1695750000000!5m2!1ses-419!2sar"
+      width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+    </iframe>
+  </main>
+
+  <footer>
+    <p>©️ 2025 - Página creada por Jazmin Quintana y Bianca Capri - Competencias Deportivas</p>
+  </footer>
+</body>
+</html>
